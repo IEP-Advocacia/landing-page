@@ -395,6 +395,20 @@
       @media (min-width: 768px) {
         #metodologia .grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
       }
+      /* Modal de contato: escondido desde o primeiro frame, sem depender do Tailwind (que carrega depois) */
+      #modal-contato {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        transition: opacity 0.3s;
+      }
+      #modal-contato[aria-hidden="true"] {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        /* visibility só muda depois do fade de fechamento */
+        transition: opacity 0.3s, visibility 0s 0.3s;
+      }
       /* Menu mobile */
       #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
       #mobile-menu.mobile-open { max-height: 80vh; overflow-y: auto; }
